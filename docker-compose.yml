@@ -1,0 +1,48 @@
+services:
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wycieczki_autobusowe
+    ports:
+      - "3308:3306"
+    env_file: .env
+    volumes:
+      - mysqldata:/var/lib/mysql
+      -  ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+#    wait for load db
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./client
+    ports:
+      - "5173:5173"
+    env_file: .env
+    depends_on:
+      - backend
+    command: npm run dev
+
+
+volumes:
+  mysqldata:
+
+
+
+
+
