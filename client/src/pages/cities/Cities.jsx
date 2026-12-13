@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../../components/header/Header.jsx';
@@ -10,7 +11,7 @@ function Cities() {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        fetch('http://localhost:3000/api/miasta')
+        fetch(`${API_URL}/api/miasta`)
             .then(res => {
                 if (!res.ok) throw new Error('Błąd sieci');
                 return res.json();

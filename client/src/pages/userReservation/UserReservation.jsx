@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useEffect, useState } from "react";
 import Header from "../../components/header/Header.jsx";
 import Footer from "../../components/footer/Footer.jsx";
@@ -8,9 +9,16 @@ function UserReservation() {
 
     useEffect(() => {
         const user = JSON.parse(localStorage.getItem("user"));
-        if (user?.id_klienta) {
-            fetch(`http://localhost:3000/api/rezerwacje?userId=${user.id_klienta}`)
-                .then(res => res.json())
+        if (user?.token) {
+            fetch(`${API_URL}/api/rezerwacje`, {
+                headers: {
+                    Authorization: `Bearer ${user.token}`
+                }
+            })
+                .then(res => {
+                if (!res.ok) throw new Error("Authorization required");
+                return res.json();
+            })
                 .then(data => {
                     setRezerwacje(data);
                 })

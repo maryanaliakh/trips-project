@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../components/header/Header.css";
@@ -29,7 +30,7 @@ function HomePage() {
     };
 
     useEffect(() => {
-        fetch("http://localhost:3000/api/miasta")
+        fetch(`${API_URL}/api/miasta`)
             .then((response) => response.json())
             .then((data) => setData(data))
             .catch((err) => console.error("Error fetching note: " + err));

@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import Header from '../../components/header/Header.jsx';
@@ -26,7 +27,7 @@ function Login({ onLogin }) {
         setError("");
         setMessage("");
 
-        fetch("http://localhost:3000/api/login", {
+        fetch(`${API_URL}/api/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(formData)
@@ -36,8 +37,8 @@ function Login({ onLogin }) {
                     throw new Error(data.error || "Błąd logowania.");
                 }
                 setMessage("Logowanie powiodło się!");
-                onLogin(data.user);
-                localStorage.setItem("user", JSON.stringify(data.user));
+                onLogin({ ...data.user, token: data.token });
+                localStorage.setItem("user", JSON.stringify({ ...data.user, token: data.token }));
                 setTimeout(() => {
                     navigate("/");
                 }, 1500);

@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import './Search.css';
@@ -13,7 +14,7 @@ function Search() {
             return;
         }
 
-        fetch(`http://localhost:3000/api/miasta`)
+        fetch(`${API_URL}/api/miasta`)
             .then(res => res.json())
             .then(data => {
                 const seen = new Set();

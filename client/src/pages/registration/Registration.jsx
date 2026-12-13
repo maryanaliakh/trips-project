@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useState } from 'react'
 import { useNavigate } from "react-router-dom"
 import Header from '../../components/header/Header.jsx'
@@ -49,7 +50,7 @@ function Registration() {
             return;
         }
 
-        fetch("http://localhost:3000/api/register", {
+        fetch(`${API_URL}/api/register`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(formData),

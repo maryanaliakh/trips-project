@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Header from "../../components/header/Header.jsx";
@@ -25,7 +26,7 @@ function Trips() {
     useEffect(() => {
         if (queryParam) {
             fetch(
-                `http://localhost:3000/api/wycieczki?query=${encodeURIComponent(
+                `${API_URL}/api/wycieczki?query=${encodeURIComponent(
                     queryParam
                 )}&date=${dateParam}`
             )
@@ -239,14 +240,14 @@ function ExpandedTrip({ trip }) {
         const fetchExtra = async () => {
             try {
                 const [bus, guide, departureCity] = await Promise.all([
-                    fetch(`http://localhost:3000/api/autobusy/${trip.id_autobusu}`).then((r) =>
+                    fetch(`${API_URL}/api/autobusy/${trip.id_autobusu}`).then((r) =>
                         r.json()
                     ),
-                    fetch(`http://localhost:3000/api/przewodnicy/${trip.id_przewodnika}`).then(
+                    fetch(`${API_URL}/api/przewodnicy/${trip.id_przewodnika}`).then(
                         (r) => r.json()
                     ),
                     fetch(
-                        `http://localhost:3000/api/miasta-wyjazdu/${trip.id_miasta_wyjazdu}`
+                        `${API_URL}/api/miasta-wyjazdu/${trip.id_miasta_wyjazdu}`
                     ).then((r) => r.json()),
                 ]);
                 setExtraData({ bus, guide, departureCity });

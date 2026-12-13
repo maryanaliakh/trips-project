@@ -40,10 +40,7 @@ CREATE TABLE `administratorzy` (
 -- Дамп даних таблиці `administratorzy`
 --
 
-INSERT INTO `administratorzy` (`id_admina`, `login`, `haslo_hash`, `imie`, `nazwisko`, `email`) VALUES
-(1, 'admin1', 'HASHED_PASSWORD_HERE', 'Oleksandra', 'Kreiman', 'sasha.krejman@gmail.com'),
-(2, 'admin2', 'HASHED_PASSWORD_HERE', 'Mariana', 'Liakh', 'liakhmar@gmail.com'),
-(3, 'admin3', 'HASHED_PASSWORD_HERE', 'Valeria', 'Korolko', 'aval89060@gmail.com');
+
 
 -- --------------------------------------------------------
 
@@ -127,50 +124,7 @@ CREATE TABLE `klienci` (
 -- Дамп даних таблиці `klienci`
 --
 
-INSERT INTO `klienci` (`id_klienta`, `imie`, `nazwisko`, `email`, `telefon`, `data_dolaczenia`, `haslo`) VALUES
-(1, 'Tomasz', 'Lis', 't.lis@example.com', '600700800', '2025-05-22 15:33:05', NULL),
-(2, 'Anna', 'Nowak', 'anna.nowak@gmail.com', '502123456', '2025-05-22 15:33:05', NULL),
-(3, 'Kamil', 'Kowalski', 'kamil.kowalski@example.com', '503987654', '2025-05-22 15:33:05', NULL),
-(4, 'Julia', 'Wiśniewska', 'julia.wisniewska@onet.pl', '501555321', '2025-05-22 15:33:05', NULL),
-(5, 'Michał', 'Zieliński', 'm.zielinski@interia.pl', '504666789', '2025-05-22 15:33:05', NULL),
-(6, 'Agnieszka', 'Kaczmarek', 'ag.kaczmarek@mail.pl', '506777888', '2025-05-22 15:33:05', NULL),
-(7, 'Tomasz', 'Wójcik', 'tomasz.wojcik@wp.pl', '500333222', '2025-05-22 15:33:05', NULL),
-(8, 'Karolina', 'Mazur', 'karolina.mazur@gmail.com', '507888999', '2025-05-22 15:33:05', NULL),
-(9, 'Paweł', 'Lewandowski', 'pawel.lew@gmail.com', '508444111', '2025-05-22 15:33:05', NULL),
-(10, 'Tomasz', 'Lis', 't.lis@example.com', '600700800', '2025-05-22 15:38:23', NULL),
-(11, 'Anna', 'Nowak', 'anna.nowak@gmail.com', '502123456', '2025-05-22 15:38:23', NULL),
-(12, 'Kamil', 'Kowalski', 'kamil.kowalski@example.com', '503987654', '2025-05-22 15:38:23', NULL),
-(13, 'Julia', 'Wiśniewska', 'julia.wisniewska@onet.pl', '501555321', '2025-05-22 15:38:23', NULL),
-(14, 'Michał', 'Zieliński', 'm.zielinski@interia.pl', '504666789', '2025-05-22 15:38:23', NULL),
-(15, 'Agnieszka', 'Kaczmarek', 'ag.kaczmarek@mail.pl', '506777888', '2025-05-22 15:38:23', NULL),
-(16, 'Tomasz', 'Wójcik', 'tomasz.wojcik@wp.pl', '500333222', '2025-05-22 15:38:23', NULL),
-(17, 'Karolina', 'Mazur', 'karolina.mazur@gmail.com', '507888999', '2025-05-22 15:38:23', NULL),
-(18, 'Paweł', 'Lewandowski', 'pawel.lew@gmail.com', '508444111', '2025-05-22 15:38:23', NULL),
-(19, 'Tomasz', 'Lis', 't.lis@example.com', '600700800', '2025-05-22 15:48:38', NULL),
-(20, 'Anna', 'Nowak', 'anna.nowak@gmail.com', '502123456', '2025-05-22 15:48:38', NULL),
-(21, 'Kamil', 'Kowalski', 'kamil.kowalski@example.com', '503987654', '2025-05-22 15:48:38', NULL),
-(22, 'Julia', 'Wiśniewska', 'julia.wisniewska@onet.pl', '501555321', '2025-05-22 15:48:38', NULL),
-(23, 'Michał', 'Zieliński', 'm.zielinski@interia.pl', '504666789', '2025-05-22 15:48:38', NULL),
-(24, 'Agnieszka', 'Kaczmarek', 'ag.kaczmarek@mail.pl', '506777888', '2025-05-22 15:48:38', NULL),
-(25, 'Tomasz', 'Wójcik', 'tomasz.wojcik@wp.pl', '500333222', '2025-05-22 15:48:38', NULL),
-(26, 'Karolina', 'Mazur', 'karolina.mazur@gmail.com', '507888999', '2025-05-22 15:48:38', NULL),
-(27, 'Paweł', 'Lewandowski', 'pawel.lew@gmail.com', '508444111', '2025-05-22 15:48:38', NULL),
-(28, 'Tomasz', 'Lis', 't.lis@example.com', '600700800', '2025-05-22 15:48:58', NULL),
-(29, 'Anna', 'Nowak', 'anna.nowak@gmail.com', '502123456', '2025-05-22 15:48:58', NULL),
-(30, 'Kamil', 'Kowalski', 'kamil.kowalski@example.com', '503987654', '2025-05-22 15:48:58', NULL),
-(31, 'Julia', 'Wiśniewska', 'julia.wisniewska@onet.pl', '501555321', '2025-05-22 15:48:58', NULL),
-(32, 'Michał', 'Zieliński', 'm.zielinski@interia.pl', '504666789', '2025-05-22 15:48:58', NULL),
-(33, 'Agnieszka', 'Kaczmarek', 'ag.kaczmarek@mail.pl', '506777888', '2025-05-22 15:48:58', NULL),
-(34, 'Tomasz', 'Wójcik', 'tomasz.wojcik@wp.pl', '500333222', '2025-05-22 15:48:58', NULL),
-(35, 'Karolina', 'Mazur', 'karolina.mazur@gmail.com', '507888999', '2025-05-22 15:48:58', NULL),
-(36, 'Paweł', 'Lewandowski', 'pawel.lew@gmail.com', '508444111', '2025-05-22 15:48:58', NULL),
-(37, 'mar', 'lia', 'marlia@gmail.com', '537086013', '2025-06-05 09:43:19', '$2b$10$ZWkMrKDI4gb1eoWPEZ5jr.WKE9arzQ8OO9num8grdNY6Pb75NvsjC'),
-(38, 'Mariana', 'Liakh', 'marlia@gmail.com', '134555445', '2025-06-05 09:48:43', '$2b$10$jOnow6/EwY.5UtyTbes2H.Anq1v9ZDmlUtfy2/WQZ.aMPVU5HoEuK'),
-(39, 'Mariana', 'Liakh', 'liakhmar@gmail.com', '123123123', '2025-06-05 10:32:08', '$2b$10$RiGpVeu6n2RFGe5dk6RhHerWNr3DH0AsiLfBFbnr346rRs/jcd6rm'),
-(40, 'Mariana', 'Liakh', 'liakhmar@gmail.com', '537086013', '2025-06-05 10:46:09', '$2b$10$4iakzi112Ckblbh86eYzwes1Jq8O0nmXZJzJ0LvwKDsR3H1ySbC4S'),
-(41, 'cvzv', 'tdfrfr', 'marlia@gmail.com', '3422', '2025-06-05 14:08:25', '$2b$10$LdFwNCcOUatm.cz/8aKrjOw/HjNqEMHYc32xQn0QkAIfjOxX8qwva'),
-(42, 'Diana', 'Patola', 'kdkjdke@kdcflw', '537086013', '2025-06-09 13:28:59', '$2b$10$JGlLTeiqQDBn1a2pfjLwhuQq0qQuWzYcdykfzgxhiSZuKXDpefKhe'),
-(43, 'M', 'L', 'l@gmail.com', '123456789', '2026-01-11 14:17:41', '$2b$10$9oahwau0fu5CH831Gspkc.DcDu3b0kNq5yGXhzFV/S32Hsy3Z15wy');
+
 
 -- --------------------------------------------------------
 
@@ -389,39 +343,7 @@ CREATE TABLE `przewodnicy` (
 -- Дамп даних таблиці `przewodnicy`
 --
 
-INSERT INTO `przewodnicy` (`id_przewodnika`, `imie`, `nazwisko`, `jezyki`, `telefon`, `email`, `doswiadczenie_lat`) VALUES
-(1, 'Magdalena', 'Lis', 'polski, angielski, włoski', '501123456', 'magdalena.lis@tours.com', 7),
-(2, 'Tomasz', 'Wrona', 'polski, niemiecki', '502234567', 'tomasz.wrona@tours.com', 10),
-(3, 'Katarzyna', 'Bąk', 'polski, francuski, hiszpański', '503345678', 'katarzyna.bak@tours.com', 5),
-(4, 'Rafał', 'Maj', 'polski, angielski, ukraiński', '504456789', 'rafal.maj@tours.com', 8),
-(5, 'Magdalena', 'Lis', 'polski, angielski, włoski', '501123456', 'magdalena.lis@tours.com', 7),
-(6, 'Tomasz', 'Wrona', 'polski, niemiecki', '502234567', 'tomasz.wrona@tours.com', 10),
-(7, 'Katarzyna', 'Bąk', 'polski, francuski, hiszpański', '503345678', 'katarzyna.bak@tours.com', 5),
-(8, 'Rafał', 'Maj', 'polski, angielski, ukraiński', '504456789', 'rafal.maj@tours.com', 8),
-(9, 'Magdalena', 'Lis', 'polski, angielski, włoski', '501123456', 'magdalena.lis@tours.com', 7),
-(10, 'Tomasz', 'Wrona', 'polski, niemiecki', '502234567', 'tomasz.wrona@tours.com', 10),
-(11, 'Katarzyna', 'Bąk', 'polski, francuski, hiszpański', '503345678', 'katarzyna.bak@tours.com', 5),
-(12, 'Rafał', 'Maj', 'polski, angielski, ukraiński', '504456789', 'rafal.maj@tours.com', 8),
-(13, 'Magdalena', 'Lis', 'polski, angielski, włoski', '501123456', 'magdalena.lis@tours.com', 7),
-(14, 'Tomasz', 'Wrona', 'polski, niemiecki', '502234567', 'tomasz.wrona@tours.com', 10),
-(15, 'Katarzyna', 'Bąk', 'polski, francuski, hiszpański', '503345678', 'katarzyna.bak@tours.com', 5),
-(16, 'Rafał', 'Maj', 'polski, angielski, ukraiński', '504456789', 'rafal.maj@tours.com', 8),
-(17, 'Magdalena', 'Lis', 'polski, angielski, włoski', '501123456', 'magdalena.lis@tours.com', 7),
-(18, 'Tomasz', 'Wrona', 'polski, niemiecki', '502234567', 'tomasz.wrona@tours.com', 10),
-(19, 'Katarzyna', 'Bąk', 'polski, francuski, hiszpański', '503345678', 'katarzyna.bak@tours.com', 5),
-(20, 'Rafał', 'Maj', 'polski, angielski, ukraiński', '504456789', 'rafal.maj@tours.com', 8),
-(21, 'Magdalena', 'Lis', 'polski, angielski, włoski', '501123456', 'magdalena.lis@tours.com', 7),
-(22, 'Tomasz', 'Wrona', 'polski, niemiecki', '502234567', 'tomasz.wrona@tours.com', 10),
-(23, 'Katarzyna', 'Bąk', 'polski, francuski, hiszpański', '503345678', 'katarzyna.bak@tours.com', 5),
-(24, 'Rafał', 'Maj', 'polski, angielski, ukraiński', '504456789', 'rafal.maj@tours.com', 8),
-(25, 'Magdalena', 'Lis', 'polski, angielski, włoski', '501123456', 'magdalena.lis@tours.com', 7),
-(26, 'Tomasz', 'Wrona', 'polski, niemiecki', '502234567', 'tomasz.wrona@tours.com', 10),
-(27, 'Katarzyna', 'Bąk', 'polski, francuski, hiszpański', '503345678', 'katarzyna.bak@tours.com', 5),
-(28, 'Rafał', 'Maj', 'polski, angielski, ukraiński', '504456789', 'rafal.maj@tours.com', 8),
-(29, 'Magdalena', 'Lis', 'polski, angielski, włoski', '501123456', 'magdalena.lis@tours.com', 7),
-(30, 'Tomasz', 'Wrona', 'polski, niemiecki', '502234567', 'tomasz.wrona@tours.com', 10),
-(31, 'Katarzyna', 'Bąk', 'polski, francuski, hiszpański', '503345678', 'katarzyna.bak@tours.com', 5),
-(32, 'Rafał', 'Maj', 'polski, angielski, ukraiński', '504456789', 'rafal.maj@tours.com', 8);
+
 
 -- --------------------------------------------------------
 
@@ -440,26 +362,14 @@ CREATE TABLE `rezerwacje` (
   `liczba_osob` int DEFAULT '1',
   `data_rezerwacji` datetime DEFAULT CURRENT_TIMESTAMP,
   `waluta` varchar(10) COLLATE utf8mb4_general_ci DEFAULT 'EUR',
-  `suma_calkowita` decimal(10,2) DEFAULT NULL,
-  `numer_karty` varchar(20) COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `data_waznosci_karty` varchar(7) COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `cvc` char(3) COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `imie_nazwisko_na_karcie` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL
+  `suma_calkowita` decimal(10,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Дамп даних таблиці `rezerwacje`
 --
 
-INSERT INTO `rezerwacje` (`id_rezerwacji`, `id_klienta`, `id_wycieczki`, `kraj`, `kod`, `miasto`, `adres`, `liczba_osob`, `data_rezerwacji`, `waluta`, `suma_calkowita`, `numer_karty`, `data_waznosci_karty`, `cvc`, `imie_nazwisko_na_karcie`) VALUES
-(1, 1, 1, NULL, NULL, NULL, NULL, 2, '2025-06-01 00:00:00', 'EUR', 1720.00, NULL, NULL, NULL, NULL),
-(2, 7, 6, NULL, NULL, NULL, NULL, 3, '2025-04-04 00:00:00', 'EUR', 4200.00, NULL, NULL, NULL, NULL),
-(3, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2025-06-09 12:49:23', 'EUR', NULL, NULL, NULL, NULL, NULL),
-(4, 39, 18, 'Poland', '61-868', 'Poznań', '32 ul.Garbary', 1, '2025-06-09 14:48:45', 'PLN', NULL, '1111111111111111', '20/12', '123', 'Mariana Liakh'),
-(5, 39, 18, 'Poland', '61-868', 'Poznań', '32 ul.Garbary', 2, '2025-06-09 14:54:31', 'EUR', 2740.00, '1111111111111111', '20/12', '123', 'Mariana Liakh'),
-(6, 39, 18, 'Poland', '61-868', 'Poznań', '32 ul.Garbary', 5, '2025-06-09 14:57:34', 'EUR', 6850.00, '1111111111111111', '20/12', '123', 'Mariana Liakh'),
-(7, 42, 15, 'Poland', '61-868', 'Poznań', '32 ul.Garbary', 1, '2025-06-09 15:30:11', 'EUR', 1500.00, '1111111111111111', '20/12', '123', 'Diana Patola'),
-(8, 43, 1, 'Poland', '61-868', 'Poznań', 'ul. Garbary 32/33', 1, '2026-01-11 15:19:26', 'EUR', 860.00, '1111111111111111', '24/12', '123', 'Mariana Liakh');
+
 
 -- --------------------------------------------------------
 
@@ -489,63 +399,63 @@ CREATE TABLE `wycieczki` (
 --
 
 INSERT INTO `wycieczki` (`id_wycieczki`, `nazwa`, `opis`, `data_wyjazdu`, `data_powrotu`, `liczba_dni`, `liczba_miejsc`, `cena`, `waluta`, `id_miasta_wyjazdu`, `dystans_km`, `id_autobusu`, `id_przewodnika`, `photo`) VALUES
-(1, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2025-07-04', '2025-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
-(2, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2025-10-15', '2025-10-18', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
-(3, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2025-09-13', '2025-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
-(4, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2025-09-08', '2025-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
-(5, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2025-10-14', '2025-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
-(6, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2025-11-10', '2025-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
-(7, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2025-12-21', '2025-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
-(8, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2025-08-04', '2025-08-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
-(9, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2025-08-12', '2025-08-16', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
-(10, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2025-10-13', '2025-10-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
-(11, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2025-08-08', '2025-08-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
-(12, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2026-05-14', '2026-05-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
-(13, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2026-01-20', '2026-01-26', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
-(14, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2025-07-14', '2025-07-19', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
-(15, 'Do Invernessu na 5 dni', 'Od starożytnych legend po sztukę nowoczesną, zabytki i wakacje pełne przygód, Inverness jest znane jako „Stolica Highlands”. Tygiel dziedzictwa i kultury, najbardziej wysunięte na północ miasto Wielkiej Brytanii jest domem dla licznych muzeów i gorzelni i stanowi doskonałą bazę wypadową do zwiedzania Highlands. Mając Loch Ness u progu, spróbuj polować na potwory w jego mętnych wodach lub poszukaj sportów ekstremalnych w otaczających górach. Epicka trasa turystyczna North Coast 500 również zaczyna się i kończy tutaj, dzięki czemu Inverness jest bramą do wszystkiego, co ma do zaoferowania północna Szkocja.', '2025-07-04', '2025-07-07', 4, 50, 1500.00, 'EUR', 1, 2100, 3, 2, NULL),
-(16, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2025-11-20', '2025-11-24', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
-(17, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2026-09-13', '2026-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
-(18, 'Cambridge historia w sercu', 'Stwórz trwałe wspomnienia, zwiedzając to idylliczne miasto. Zanurz się w gwarze i zamieszaniu jego ciągle zmieniających się straganów targowych, kup smaczne międzynarodowe jedzenie uliczne i wejdź na kościół St Mary’s, aby podziwiać panoramę miasta i okolicę.', '2025-09-08', '2025-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
-(19, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2026-06-10', '2026-06-14', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
-(20, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2026-02-13', '2026-02-19', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
-(21, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2026-06-21', '2026-06-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
-(22, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2025-07-10', '2025-07-13', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
-(23, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2025-09-04', '2025-09-08', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
-(24, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2026-04-13', '2026-04-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
-(25, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2026-08-01', '2026-08-06', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
-(26, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2025-10-14', '2025-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
-(27, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2025-11-10', '2025-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
-(28, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2025-12-21', '2025-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
-(29, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2025-07-04', '2025-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
-(30, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2025-08-20', '2025-09-24', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
-(31, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2025-09-13', '2025-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
-(32, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2025-09-08', '2025-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
-(33, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2025-10-14', '2025-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
-(34, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2025-11-10', '2025-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
-(35, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2025-12-21', '2025-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
-(36, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2025-07-04', '2025-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
-(37, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2025-06-20', '2025-06-24', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
-(38, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2025-09-13', '2025-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
-(39, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2025-09-08', '2025-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
-(40, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2025-10-14', '2025-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
-(41, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2025-11-10', '2025-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
-(42, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2025-12-21', '2025-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
-(43, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2025-07-04', '2025-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
-(44, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2025-06-07', '2025-06-11', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
-(45, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2025-09-13', '2025-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
-(46, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2025-09-08', '2025-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
-(47, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2025-10-14', '2025-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
-(48, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2025-11-10', '2025-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
-(49, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2025-12-21', '2025-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
-(50, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2025-07-04', '2025-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
-(51, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2025-09-07', '2025-09-11', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
-(52, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2025-09-13', '2025-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
-(53, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2025-09-08', '2025-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
-(54, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2025-10-14', '2025-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
-(55, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2025-11-10', '2025-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
-(56, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2025-12-21', '2025-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
-(57, 'Inveress', 'A melting pot of heritage and culture, Britain’s most northerly city makes a great base for exploring the Highlands.', '2025-08-12', '2025-08-17', 5, 50, 1100.00, 'PLN', 39, 2100, 21, 5, NULL);
+(1, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2027-07-04', '2027-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
+(2, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2027-10-15', '2027-10-18', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
+(3, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2027-09-13', '2027-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
+(4, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2027-09-08', '2027-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
+(5, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2027-10-14', '2027-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
+(6, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2027-11-10', '2027-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
+(7, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2027-12-21', '2027-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
+(8, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2027-08-04', '2027-08-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
+(9, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2027-08-12', '2027-08-16', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
+(10, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2027-10-13', '2027-10-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
+(11, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2027-08-08', '2027-08-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
+(12, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2027-05-14', '2027-05-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
+(13, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2027-01-20', '2027-01-26', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
+(14, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2027-07-14', '2027-07-19', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
+(15, 'Do Invernessu na 5 dni', 'Od starożytnych legend po sztukę nowoczesną, zabytki i wakacje pełne przygód, Inverness jest znane jako „Stolica Highlands”. Tygiel dziedzictwa i kultury, najbardziej wysunięte na północ miasto Wielkiej Brytanii jest domem dla licznych muzeów i gorzelni i stanowi doskonałą bazę wypadową do zwiedzania Highlands. Mając Loch Ness u progu, spróbuj polować na potwory w jego mętnych wodach lub poszukaj sportów ekstremalnych w otaczających górach. Epicka trasa turystyczna North Coast 500 również zaczyna się i kończy tutaj, dzięki czemu Inverness jest bramą do wszystkiego, co ma do zaoferowania północna Szkocja.', '2027-07-04', '2027-07-07', 4, 50, 1500.00, 'EUR', 1, 2100, 3, 2, NULL),
+(16, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2027-11-20', '2027-11-24', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
+(17, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2027-09-13', '2027-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
+(18, 'Cambridge historia w sercu', 'Stwórz trwałe wspomnienia, zwiedzając to idylliczne miasto. Zanurz się w gwarze i zamieszaniu jego ciągle zmieniających się straganów targowych, kup smaczne międzynarodowe jedzenie uliczne i wejdź na kościół St Mary’s, aby podziwiać panoramę miasta i okolicę.', '2027-09-08', '2027-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
+(19, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2027-06-10', '2027-06-14', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
+(20, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2027-02-13', '2027-02-19', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
+(21, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2027-06-21', '2027-06-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
+(22, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2027-07-10', '2027-07-13', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
+(23, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2027-09-04', '2027-09-08', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
+(24, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2027-04-13', '2027-04-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
+(25, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2027-08-01', '2027-08-06', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
+(26, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2027-10-14', '2027-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
+(27, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2027-11-10', '2027-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
+(28, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2027-12-21', '2027-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
+(29, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2027-07-04', '2027-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
+(30, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2027-08-20', '2027-09-24', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
+(31, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2027-09-13', '2027-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
+(32, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2027-09-08', '2027-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
+(33, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2027-10-14', '2027-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
+(34, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2027-11-10', '2027-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
+(35, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2027-12-21', '2027-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
+(36, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2027-07-04', '2027-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
+(37, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2027-06-20', '2027-06-24', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
+(38, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2027-09-13', '2027-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
+(39, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2027-09-08', '2027-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
+(40, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2027-10-14', '2027-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
+(41, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2027-11-10', '2027-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
+(42, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2027-12-21', '2027-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
+(43, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2027-07-04', '2027-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
+(44, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2027-06-07', '2027-06-11', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
+(45, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2027-09-13', '2027-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
+(46, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2027-09-08', '2027-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
+(47, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2027-10-14', '2027-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
+(48, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2027-11-10', '2027-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
+(49, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2027-12-21', '2027-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
+(50, 'Weekendowa Praga + Wiedeń', 'Intensywna i kulturalna wycieczka do dwóch europejskich stolic.', '2027-07-04', '2027-07-07', 4, 50, 860.00, 'EUR', 1, 1400, 3, 2, NULL),
+(51, '4 dni w Paryżu', 'Wycieczka po stolice miłości i sesja zdjęciowa', '2027-09-07', '2027-09-11', 5, 50, 1150.00, 'EUR', 3, 1287, 1, 1, NULL),
+(52, 'Weekend w Paryż + Normandia', 'Wycieczka po Paryżu i Normandii', '2027-09-13', '2027-09-17', 5, 50, 1300.00, 'EUR', 5, 1600, 5, 4, NULL),
+(53, 'Barselona Sea Vibe ', 'Odpoczynek nad morzem w Barselonie', '2027-09-08', '2027-09-13', 6, 50, 1370.00, 'EUR', 2, 2248, 2, 1, NULL),
+(54, 'Weekendowa Portugalia', 'Wycieczka po miastach Portugalii', '2027-10-14', '2027-10-18', 5, 50, 950.00, 'EUR', 1, 3186, 4, 3, NULL),
+(55, 'Tydzień w Egipcie', 'Ogpoczynek w Egipcie ', '2027-11-10', '2027-11-16', 7, 50, 1400.00, 'EUR', 2, 2744, 3, 3, NULL),
+(56, 'Teneryfa BIG TRIP', 'Weekend na wyspie w Hiszpanii', '2027-12-21', '2027-12-26', 6, 50, 1500.00, 'EUR', 1, 4802, 5, 2, NULL),
+(57, 'Inveress', 'A melting pot of heritage and culture, Britain’s most northerly city makes a great base for exploring the Highlands.', '2027-08-12', '2027-08-17', 5, 50, 1100.00, 'PLN', 39, 2100, 21, 5, NULL);
 
 -- --------------------------------------------------------
 
@@ -702,6 +612,43 @@ ALTER TABLE `wycieczki`
 --
 -- Обмеження зовнішнього ключа таблиці `rezerwacje`
 --
+
+INSERT INTO przewodnicy
+(id_przewodnika, imie, nazwisko, jezyki, telefon, email, doswiadczenie_lat)
+VALUES
+(1, 'Guide', 'Demo 1', 'polski, angielski', NULL, 'guide1@example.com', 5),
+(2, 'Guide', 'Demo 2', 'polski, angielski', NULL, 'guide2@example.com', 5),
+(3, 'Guide', 'Demo 3', 'polski, angielski', NULL, 'guide3@example.com', 5),
+(4, 'Guide', 'Demo 4', 'polski, angielski', NULL, 'guide4@example.com', 5),
+(5, 'Guide', 'Demo 5', 'polski, angielski', NULL, 'guide5@example.com', 5),
+(6, 'Guide', 'Demo 6', 'polski, angielski', NULL, 'guide6@example.com', 5),
+(7, 'Guide', 'Demo 7', 'polski, angielski', NULL, 'guide7@example.com', 5),
+(8, 'Guide', 'Demo 8', 'polski, angielski', NULL, 'guide8@example.com', 5),
+(9, 'Guide', 'Demo 9', 'polski, angielski', NULL, 'guide9@example.com', 5),
+(10, 'Guide', 'Demo 10', 'polski, angielski', NULL, 'guide10@example.com', 5),
+(11, 'Guide', 'Demo 11', 'polski, angielski', NULL, 'guide11@example.com', 5),
+(12, 'Guide', 'Demo 12', 'polski, angielski', NULL, 'guide12@example.com', 5),
+(13, 'Guide', 'Demo 13', 'polski, angielski', NULL, 'guide13@example.com', 5),
+(14, 'Guide', 'Demo 14', 'polski, angielski', NULL, 'guide14@example.com', 5),
+(15, 'Guide', 'Demo 15', 'polski, angielski', NULL, 'guide15@example.com', 5),
+(16, 'Guide', 'Demo 16', 'polski, angielski', NULL, 'guide16@example.com', 5),
+(17, 'Guide', 'Demo 17', 'polski, angielski', NULL, 'guide17@example.com', 5),
+(18, 'Guide', 'Demo 18', 'polski, angielski', NULL, 'guide18@example.com', 5),
+(19, 'Guide', 'Demo 19', 'polski, angielski', NULL, 'guide19@example.com', 5),
+(20, 'Guide', 'Demo 20', 'polski, angielski', NULL, 'guide20@example.com', 5),
+(21, 'Guide', 'Demo 21', 'polski, angielski', NULL, 'guide21@example.com', 5),
+(22, 'Guide', 'Demo 22', 'polski, angielski', NULL, 'guide22@example.com', 5),
+(23, 'Guide', 'Demo 23', 'polski, angielski', NULL, 'guide23@example.com', 5),
+(24, 'Guide', 'Demo 24', 'polski, angielski', NULL, 'guide24@example.com', 5),
+(25, 'Guide', 'Demo 25', 'polski, angielski', NULL, 'guide25@example.com', 5),
+(26, 'Guide', 'Demo 26', 'polski, angielski', NULL, 'guide26@example.com', 5),
+(27, 'Guide', 'Demo 27', 'polski, angielski', NULL, 'guide27@example.com', 5),
+(28, 'Guide', 'Demo 28', 'polski, angielski', NULL, 'guide28@example.com', 5),
+(29, 'Guide', 'Demo 29', 'polski, angielski', NULL, 'guide29@example.com', 5),
+(30, 'Guide', 'Demo 30', 'polski, angielski', NULL, 'guide30@example.com', 5),
+(31, 'Guide', 'Demo 31', 'polski, angielski', NULL, 'guide31@example.com', 5),
+(32, 'Guide', 'Demo 32', 'polski, angielski', NULL, 'guide32@example.com', 5);
+
 ALTER TABLE `rezerwacje`
   ADD CONSTRAINT `rezerwacje_ibfk_1` FOREIGN KEY (`id_klienta`) REFERENCES `klienci` (`id_klienta`),
   ADD CONSTRAINT `rezerwacje_ibfk_2` FOREIGN KEY (`id_wycieczki`) REFERENCES `wycieczki` (`id_wycieczki`);

@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Header from '../../components/header/Header.jsx';
@@ -15,7 +16,7 @@ function ReservationTrips({ loggedUser }) {
     useEffect(() => {
         const fetchTripData = async () => {
             try {
-                const res = await fetch(`http://localhost:3000/api/wycieczki/${id}`);
+                const res = await fetch(`${API_URL}/api/wycieczki/${id}`);
                 if (!res.ok) throw new Error("Nie znaleziono wycieczki");
                 const data = await res.json();
                 setTripData(data);
@@ -38,10 +39,6 @@ function ReservationTrips({ loggedUser }) {
         liczba_osob: 1,
         waluta: 'EUR',
         suma_calkowita: '',
-        numer_karty: '',
-        data_waznosci_karty: '',
-        cvc: '',
-        imie_nazwisko_na_karcie: '',
     });
 
     useEffect(() => {
@@ -57,13 +54,13 @@ function ReservationTrips({ loggedUser }) {
     const [error, setError] = useState('');
     const [successMsg, setSuccessMsg] = useState('');
 
-    if (!loggedUser) {
+    if (!loggedUser?.token) {
         return (
             <>
                 <Header />
                 <div className="rezerwacja-container">
                     <h2 className="rezerwacja-header">Musisz być zalogowany, aby zrobić rezerwację.</h2>
-                    <a href="/pages/Login" className="login-button">Zaloguj się</a>
+                    <a href="/login" className="login-button">Zaloguj się</a>
                 </div>
                 <Footer />
             </>
@@ -94,16 +91,15 @@ function ReservationTrips({ loggedUser }) {
             liczba_osob: Number(formData.liczba_osob),
             waluta: formData.waluta,
             suma_calkowita: parseFloat(formData.suma_calkowita),
-            numer_karty: formData.numer_karty,
-            data_waznosci_karty: formData.data_waznosci_karty,
-            cvc: formData.cvc,
-            imie_nazwisko_na_karcie: formData.imie_nazwisko_na_karcie,
         };
 
         try {
-            const res = await fetch('http://localhost:3000/api/rezerwacjaPodrozy', {
+            const res = await fetch(`${API_URL}/api/rezerwacjaPodrozy`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${loggedUser.token}`
+                },
                 body: JSON.stringify(dataToSend),
             });
 
@@ -121,10 +117,6 @@ function ReservationTrips({ loggedUser }) {
                 liczba_osob: 1,
                 waluta: 'PLN',
                 suma_calkowita: '',
-                numer_karty: '',
-                data_waznosci_karty: '',
-                cvc: '',
-                imie_nazwisko_na_karcie: '',
             });
 
              navigate('/my-trips');
@@ -222,55 +214,12 @@ function ReservationTrips({ loggedUser }) {
                         </fieldset>
 
                         <fieldset className="payment-details">
-                            <legend>Pay Securely</legend>
-                            <h3>Debit / Credit Card 💳</h3>
-
-                            <label className="label" htmlFor="cardNumber">Numer karty<span className="required">*</span></label>
-                            <div className="card-number-wrapper">
-                                <input
-                                    type="text"
-                                    id="cardNumber"
-                                    name="numer_karty"
-                                    value={formData.numer_karty}
-                                    onChange={handleChange}
-                                    placeholder="1234 5678 9012 3456"
-                                    required
-                                />
-                            </div>
-
-                            <label className="label" htmlFor="expiryDate">Data ważności<span className="required">*</span></label>
-                            <input
-                                type="text"
-                                id="expiryDate"
-                                name="data_waznosci_karty"
-                                value={formData.data_waznosci_karty}
-                                onChange={handleChange}
-                                placeholder="MM/YY"
-                                required
-                            />
-
-                            <label className="label" htmlFor="securityCode">Kod zabezpieczający (CVC)<span className="required">*</span></label>
-                            <input
-                                type="text"
-                                id="securityCode"
-                                name="cvc"
-                                value={formData.cvc}
-                                onChange={handleChange}
-                                placeholder="CVC"
-                                required
-                            />
-
-                            <label className="label" htmlFor="nameOnCard">Imię i nazwisko na karcie<span className="required">*</span></label>
-                            <input
-                                type="text"
-                                id="nameOnCard"
-                                name="imie_nazwisko_na_karcie"
-                                value={formData.imie_nazwisko_na_karcie}
-                                onChange={handleChange}
-                                placeholder="J. Smith"
-                                required
-                            />
-                        </fieldset>
+        <legend>Demo Payment</legend>
+        <h3>Płatność testowa</h3>
+        <p>To jest wersja demonstracyjna.</p>
+        <p>Żadne środki nie zostaną pobrane.</p>
+        <p>Nie podawaj prawdziwych danych osobowych.</p>
+    </fieldset>
 
                         <button type="submit" disabled={loading} className="registration-btn">
                             {loading ? 'Trwa zapisywanie...' : 'Zarezerwuj'}

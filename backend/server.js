@@ -1,32 +1,59 @@
+import jwt from "jsonwebtoken";
 import express from "express"
 import mysql from "mysql2"
 import cors from "cors";
 import bcrypt from 'bcrypt';
 import dotenv from "dotenv";
-dotenv.config({ path: '../client/.env' });
+dotenv.config();
 
 const app = express();
-const PORT = 3000;
+
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+    throw new Error("JWT_SECRET is required");
+}
+
+function requireAuth(req, res, next) {
+    const header = req.headers.authorization;
+
+    if (!header || !header.startsWith("Bearer ")) {
+        return res.status(401).json({ error: "Unauthorized" });
+    }
+
+    try {
+        req.user = jwt.verify(header.slice(7), JWT_SECRET, {
+            algorithms: ["HS256"]
+        });
+        next();
+    } catch {
+        return res.status(401).json({ error: "Invalid or expired token" });
+    }
+}
+const PORT = process.env.PORT || 3000;
 
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: (process.env.FRONTEND_URL || "http://localhost:5173").split(",").map(url => url.trim()),
     credentials: true
 }));
 
 app.use(express.json());
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+    waitForConnections: true,
+    connectionLimit: 5
 })
 
-db.connect(function(err) {
+db.getConnection(function(err, connection) {
     if (err) {
         return console.error('Brak połączenia z MySQL: ', err.message);
     }
+    connection.release();
     console.log('Połączono z bazą danych');
 })
 
@@ -88,7 +115,7 @@ app.post('/api/login', async (req, res) => {
         }
 
         const user = rows[0];
-        const passwordMatch = await bcrypt.compare(haslo, user.haslo);
+        const passwordMatch = user.haslo && await bcrypt.compare(haslo, user.haslo);
 
         if (!passwordMatch) {
             return res.status(401).json({ error: "Nieprawidłowy email lub hasło." });
@@ -96,6 +123,11 @@ app.post('/api/login', async (req, res) => {
 
         res.json({
             message: "Zalogowano pomyślnie!",
+            token: jwt.sign(
+                { id: user.id_klienta },
+                JWT_SECRET,
+                { expiresIn: "2h" }
+            ),
             user: {
                 id_klienta: user.id_klienta,
                 imie: user.imie,
@@ -110,29 +142,23 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-app.get('/api/rezerwacje', (req, res) => {
-    const userId = req.query.userId;
+app.get('/api/rezerwacje', requireAuth, async (req, res) => {
+    try {
+        const [rows] = await db.promise().query(`
+            SELECT r.id_rezerwacji, r.liczba_osob,
+                   r.suma_calkowita, r.waluta,
+                   w.nazwa AS wycieczka,
+                   w.data_wyjazdu, w.data_powrotu
+            FROM rezerwacje r
+            JOIN wycieczki w ON r.id_wycieczki = w.id_wycieczki
+            WHERE r.id_klienta = ?
+            ORDER BY r.data_rezerwacji DESC
+        `, [req.user.id]);
 
-    if (!userId) {
-        return res.status(400).json({ error: "Brakuje identyfikatora użytkownika." });
+        res.json(rows);
+    } catch (err) {
+        res.status(500).json({ error: "Database error" });
     }
-
-    const sql = `
-        SELECT r.*, w.nazwa AS wycieczka, w.data_wyjazdu, w.data_powrotu, w.cena, w.waluta
-        FROM rezerwacje r
-        JOIN wycieczki w ON r.id_wycieczki = w.id_wycieczki
-        WHERE r.id_klienta = ?
-        ORDER BY r.data_rezerwacji DESC
-    `;
-
-    db.query(sql, [userId], (err, results) => {
-        if (err) {
-            console.error("Błąd zapytania do bazy:", err);
-            return res.status(500).json({ error: "Błąd serwera" });
-        }
-
-        res.json(results);
-    });
 });
 
 app.get('/api/wycieczki/by-name-and-date', (req, res) => {
@@ -276,40 +302,48 @@ app.get('/api/wycieczki/:id', (req, res) => {
     });
 });
 
-app.post('/api/rezerwacjaPodrozy', (req, res) => {
-    const {
-        id_klienta,
-        id_wycieczki,
-        kraj,
-        kod,
-        miasto,
-        adres,
-        liczba_osob,
-        waluta,
-        suma_calkowita,
-        numer_karty,
-        data_waznosci_karty,
-        cvc,
-        imie_nazwisko_na_karcie
-    } = req.body;
+app.post('/api/rezerwacjaPodrozy', requireAuth, async (req, res) => {
+    const tripId = Number(req.body.id_wycieczki);
+    const people = Number(req.body.liczba_osob);
 
-    const sql = `
-        INSERT INTO rezerwacje
-        (id_klienta, id_wycieczki, kraj, kod, miasto, adres, liczba_osob, waluta, suma_calkowita,
-         numer_karty, data_waznosci_karty, cvc, imie_nazwisko_na_karcie, data_rezerwacji)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
-    `;
+    if (!Number.isSafeInteger(tripId) || tripId < 1 ||
+        !Number.isInteger(people) || people < 1 || people > 10) {
+        return res.status(400).json({ message: "Invalid booking data" });
+    }
 
-    db.query(sql, [
-        id_klienta, id_wycieczki, kraj, kod, miasto, adres, liczba_osob, waluta, suma_calkowita,
-        numer_karty, data_waznosci_karty, cvc, imie_nazwisko_na_karcie
-    ], (err) => {
-        if (err) {
-            console.error("Błąd przy zapisie rezerwacji:", err);
-            return res.status(500).send('Błąd bazy danych');
+    try {
+        const [trips] = await db.promise().query(
+            "SELECT cena, waluta, liczba_miejsc FROM wycieczki WHERE id_wycieczki = ?",
+            [tripId]
+        );
+
+        if (!trips.length) {
+            return res.status(404).json({ message: "Trip not found" });
         }
-        res.status(201).send('Rezerwacja zapisana!');
-    });
+
+        const trip = trips[0];
+
+        if (people > trip.liczba_miejsc) {
+            return res.status(400).json({ message: "Not enough seats" });
+        }
+
+        await db.promise().query(`
+            INSERT INTO rezerwacje
+            (id_klienta, id_wycieczki, liczba_osob,
+             waluta, suma_calkowita, data_rezerwacji)
+            VALUES (?, ?, ?, ?, ?, NOW())
+        `, [
+            req.user.id,
+            tripId,
+            people,
+            trip.waluta,
+            (Number(trip.cena) * people).toFixed(2)
+        ]);
+
+        res.status(201).json({ message: "Demo reservation created" });
+    } catch (err) {
+        res.status(500).json({ message: "Booking error" });
+    }
 });
 
 app.get('/api/miastazwycieczkami', function(req, res) {
@@ -381,6 +415,6 @@ app.get('/api/wycieczki/by-date/:date', (req, res) => {
 });
 
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log("Serwer działa na porcie", PORT);
 });

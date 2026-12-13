@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Header from '../../components/header/Header.jsx';
@@ -50,7 +51,7 @@ function CitiesDetails() {
     }, [cityName]);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/api/miasta`)
+        fetch(`${API_URL}/api/miasta`)
             .then(res => {
                 if (!res.ok) throw new Error('Błąd pobierania danych miasta');
                 return res.json();
@@ -67,7 +68,7 @@ function CitiesDetails() {
     }, [cityName]);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/api/wycieczki?query=${encodeURIComponent(cityName)}`)
+        fetch(`${API_URL}/api/wycieczki?query=${encodeURIComponent(cityName)}`)
             .then(res => {
                 if (!res.ok) throw new Error('Błąd pobierania wycieczek');
                 return res.json();

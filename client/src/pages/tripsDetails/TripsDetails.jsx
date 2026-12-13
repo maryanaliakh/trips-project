@@ -1,3 +1,4 @@
+import { API_URL } from "../../config/api.js";
 import React, { useEffect, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import Header from '../../components/header/Header.jsx';
@@ -20,7 +21,7 @@ function TripsDetails() {
         setLoading(true);
         setError(null);
 
-        fetch(`http://localhost:3000/api/wycieczki/by-date/${date}`)
+        fetch(`${API_URL}/api/wycieczki/by-date/${date}`)
             .then(res => {
                 if (!res.ok) {
                     throw new Error(`Nie znaleziono wycieczek na datę ${date}`);
